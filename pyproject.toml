@@ -1,6 +1,6 @@
 [project]
 name = "django-validation-lifecycle"
-version = "0.1.0"
+version = "0.1.1"
 description = "Declarative validation rules for Django models."
 readme = "README.md"
 license = "MIT"
