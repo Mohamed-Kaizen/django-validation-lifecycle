@@ -1,0 +1,74 @@
+site_name: django-validation-lifecycle
+site_description: Declarative validation rules for Django models.
+site_url: https://github.com/Mohamed-Kaizen/django-validation-lifecycle
+repo_url: https://github.com/Mohamed-Kaizen/django-validation-lifecycle
+repo_name: Mohamed-Kaizen/django-validation-lifecycle
+edit_uri: edit/main/docs/
+site_author: Mohamed Nesredin
+copyright: "&copy; 2026 November"
+
+docs_dir: docs
+
+theme:
+  name: material
+  variant: modern
+  language: en
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - toc.integrate
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_category_heading: true
+            members_order: source
+            show_signature_annotations: true
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Guide:
+      - Decorators: guide/decorators.md
+      - Mixins: guide/mixins.md
+      - Configuration: guide/configuration.md
+      - System checks: guide/checks.md
+      - Management commands: guide/management-commands.md
+  - API Reference:
+      - decorators: api/decorators.md
+      - mixins: api/mixins.md
+      - registry: api/registry.md
+      - conf: api/conf.md
+      - checks: api/checks.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
