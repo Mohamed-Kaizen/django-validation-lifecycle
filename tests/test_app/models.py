@@ -220,3 +220,24 @@ class AutoMixinModel(AutoValidateModelMixin, models.Model):
     def check_email(self) -> None:
         if not self.email.endswith("@company.com"):
             raise ValidationError("Must be @company.com")
+
+
+class BadFieldRefModel(ValidationModelMixin, models.Model):
+    """Used to test E002 - references a field that doesn't exist."""
+    name = models.CharField(max_length=10)
+
+    @validate("does_not_exist")
+    def check_field(self) -> None:
+        pass
+
+
+# Used to test the createsuperuser wrapper
+# We use a normal user model so we don't mess with Django's auth models
+class CustomUser(AutoValidateModelMixin, models.Model):
+    username = models.CharField(max_length=100)
+    email = models.EmailField()
+
+    @validate("username")
+    def check_username(self) -> None:
+        if self.username == "admin":
+            raise ValidationError("Username 'admin' is not allowed.")

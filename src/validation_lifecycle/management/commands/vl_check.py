@@ -85,6 +85,8 @@ class Command(BaseCommand):
 
                         if limit and failures >= limit:
                             self.stdout.write(self.style.WARNING("Reached --limit; stopping."))
+                            summary = f"{total} rows checked, {failures} failures"
+                            self.stdout.write(self.style.ERROR(summary))
                             return None
 
                 self.stdout.write(self.style.SUCCESS(f"  ✓ {model._meta.label} done"))
