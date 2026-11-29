@@ -139,3 +139,64 @@ class AsyncCleanModel(ValidationModelMixin, models.Model):
 
     async def clean_email(self) -> None:
         return
+
+
+class DecoratorModel(ValidationModelMixin, models.Model):
+    """Used to test every @validate parameter independently."""
+
+    name = models.CharField(max_length=100, blank=True, null=True)
+    email = models.EmailField(blank=True, null=True)
+
+    # Transition tracking
+    status = models.CharField(max_length=20, default="draft")
+    published_at = models.DateTimeField(blank=True, null=True)
+
+    # For testing order
+    order_tracker = models.IntegerField(default=0)
+
+    @validate("email")
+    def email_must_be_company(self) -> None:
+        # Changed from checking for "@" to checking for a domain
+        if self.email and not self.email.endswith("@company.com"):
+            raise ValidationError("Must be a @company.com email")
+
+    @validate()  # No fields -> __all__
+    def global_check(self) -> None:
+        if self.name == "forbidden":
+            raise ValidationError("Name cannot be forbidden")
+
+    @validate("name", skip_if_blank=True)
+    def name_no_spaces(self) -> None:
+        if " " in self.name:
+            raise ValidationError("No spaces allowed")
+
+    @validate("status", when="status", is_now="published")
+    def check_published(self) -> None:
+        if not self.email:
+            raise ValidationError("Need email to publish")
+
+    @validate("status", when="status", was="draft")
+    def check_left_draft(self) -> None:
+        if self.status == "archived" and not self.name:
+            raise ValidationError("Need name to archive")
+
+    @validate("published_at", when="status", was="draft", is_now="published")
+    def set_publish_date(self) -> None:
+        import datetime
+        from django.utils import timezone
+        self.published_at = timezone.now()
+
+    @validate("order_tracker", order=20)
+    def order_second(self) -> None:
+        if self.order_tracker > 0:
+            raise ValidationError("Second")
+
+    @validate("order_tracker", order=10)
+    def order_first(self) -> None:
+        if self.order_tracker > 0:
+            raise ValidationError("First")
+
+    @validate("name", "email")
+    def check_combo(self) -> None:
+        if self.name == "combo" and self.email:
+            raise ValidationError("Cannot have both combo name and email")
