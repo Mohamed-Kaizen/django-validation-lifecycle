@@ -1,3 +1,6 @@
+[![PyPI version](https://badge.fury.io/py/django-validation-lifecycle.svg)](https://badge.fury.io/py/django-validation-lifecycle)
+[![Documentation Status](https://github.com/Mohamed-Kaizen/django-validation-lifecycle/actions/workflows/docs.yml/badge.svg)](https://github.com/Mohamed-Kaizen/django-validation-lifecycle/actions/workflows/docs.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 # django-validation-lifecycle
 
 **Declarative validation rules for Django models.**
