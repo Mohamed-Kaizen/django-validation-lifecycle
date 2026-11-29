@@ -1,4 +1,7 @@
 from django.test import override_settings
+from django.core.management import call_command
+from io import StringIO
+import pytest
 
 from validation_lifecycle.checks import (
     check_async_clean,
@@ -87,3 +90,24 @@ def test_async_clean_is_flagged():
     ids = _ids(check_async_clean())
     assert "validation_lifecycle.E007" in ids
     assert "validation_lifecycle.E008" in ids
+
+
+def test_bad_field_reference_is_flagged():
+    """E002 triggers when @validate references a non-existent field."""
+    ids = _ids(check_validate_rules())
+    assert "validation_lifecycle.E002" in ids
+
+
+@pytest.mark.django_db
+def test_django_check_command_picks_up_errors():
+    """Verify Django actually runs our checks and outputs them."""
+    out = StringIO()
+    err = StringIO()
+
+    with pytest.raises(Exception) as exc:
+        call_command("check", stdout=out, stderr=err)
+
+    assert "SystemCheckError" in str(type(exc.value))
+
+    # The formatted error list is passed into the exception message
+    assert "validation_lifecycle.E002" in str(exc.value)
