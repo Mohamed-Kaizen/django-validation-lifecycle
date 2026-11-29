@@ -200,3 +200,23 @@ class DecoratorModel(ValidationModelMixin, models.Model):
     def check_combo(self) -> None:
         if self.name == "combo" and self.email:
             raise ValidationError("Cannot have both combo name and email")
+
+
+class ManualMixinModel(ValidationModelMixin, models.Model):
+    """Uses ValidationModelMixin — should NOT validate on save."""
+    email = models.EmailField()
+
+    @validate("email")
+    def check_email(self) -> None:
+        if not self.email.endswith("@company.com"):
+            raise ValidationError("Must be @company.com")
+
+
+class AutoMixinModel(AutoValidateModelMixin, models.Model):
+    """Uses AutoValidateModelMixin — SHOULD validate on save."""
+    email = models.EmailField()
+
+    @validate("email")
+    def check_email(self) -> None:
+        if not self.email.endswith("@company.com"):
+            raise ValidationError("Must be @company.com")
